@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>主题五：UX Basic 用户体验设计基础｜互动课件</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- ====================================================================
+       Top Navigation Chrome
+       ==================================================================== -->
+  <header class="top-bar">
+    <div class="top-left">
+      <div class="course-badge">
+        <span class="course-dot"></span>
+        <span>CTLXD · 主题五：UX Basic</span>
+      </div>
+      <span class="chapter-pill" id="chapter-pill">00 · 课程导入</span>
+    </div>
+
+    <div class="top-right">
+      <div class="font-zoom-group" title="调节全局字号缩放">
+        <button class="font-zoom-btn" onclick="Deck.zoom(-0.08)">A-</button>
+        <button class="font-zoom-btn" id="zoom-label" onclick="Deck.zoom(0)">100%</button>
+        <button class="font-zoom-btn" onclick="Deck.zoom(0.08)">A+</button>
+      </div>
+      <button class="icon-btn" id="btn-overview" title="章节与目录总览 (快捷键 G)">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span>目录总览</span>
+      </button>
+      <button class="icon-btn" id="btn-notes" title="讲师备课备注 (快捷键 N)">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+        <span>讲师笔记</span>
+      </button>
+      <button class="icon-btn" id="btn-scroll-mode" title="切换幻灯片模式 / 讲义浏览模式">
+        <svg viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+        <span id="mode-label">讲义模式</span>
+      </button>
+      <button class="icon-btn" id="btn-fullscreen" title="全屏演示 (快捷键 F)">
+        <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        <span>全屏</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ====================================================================
+       Main 28-Slide Interactive Deck Stage
+       ==================================================================== -->
+  <main class="deck-stage" id="deck-stage">
+
+    <!-- ==================== SLIDE 01: COVER ==================== -->
+    <section class="slide slide-cover active" data-chapter="00 · 课程导入" data-title="UX Basic 用户体验设计基础">
+      <div class="cover-grid">
+        <div>
+          <div class="cover-eyebrow anim" style="--d:0">
+            <span>CTLXD 2026 秋季课程</span>
+            <span>·</span>
+            <span>主题五</span>
+          </div>
+          <h1 class="cover-title anim" style="--d:1">
+            UX Basic<br />
+            <span class="accent">用户体验设计基础</span>
+          </h1>
+          <p class="cover-desc anim" style="--d:2">
+            从保真度、字体、色彩、图标、图片到排版网格与格式塔心理学——通过可拖拽、可调节、可测试的实时交互实验，掌握数字产品界面视觉的核心底层法则。
+          </p>
+          <div class="cover-meta anim" style="--d:3">
+            <span class="cover-meta-item">7 大核心视觉模块</span>
+            <span class="cover-meta-item">16+ 内置交互实验室</span>
+            <span class="cover-meta-item">4 项课堂实时挑战</span>
+            <span class="cover-meta-item">含深圳大学 VI 实战案例</span>
+          </div>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;" class="anim" style="--d:4">
+            <button class="btn btn-primary" onclick="Deck.next()">开始上课 · 进入第 2 页 →</button>
+            <button class="btn btn-outline" onclick="Deck.toggleOverview()">查看全套 28 页大纲</button>
+          </div>
+        </div>
+
+        <div class="cover-visual-box anim" style="--d:2">
+          <img src="assets/cover_hero.jpg" alt="UX Design Basics 瑞士风格视觉主图" />
+          <div class="floating-pill p1">
+            <span style="width:10px;height:10px;border-radius:50%;background:var(--accent-crimson);"></span>
+            <span>60-30-10 · 黄金色彩法则</span>
+          </div>
+          <div class="floating-pill p2">
+            <span style="width:10px;height:10px;border-radius:50%;background:var(--accent-teal);"></span>
+            <span>Lo-fi → Hi-fi · 实时体验</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 02: DESIGN THINKING ==================== -->
+    <section class="slide" data-chapter="00 · 课程导入" data-title="创新设计思维与 UX 坐标">
+      <div class="slide-head">
+        <div>
+          <div class="slide-kicker"><span class="k-tag teal">CONTEXT</span><span>DESIGN THINKING</span></div>
+          <h2 class="slide-title">创新设计思维 <span class="en">Design Thinking</span></h2>
+        </div>
+        <p class="slide-sub">在进入具体界面视觉要素之前，先看清 UX 设计在“启发—构思—实施”创新闭环中的关键位置。</p>
+      </div>
+      <div class="slide-body">
+        <div class="dt-stages anim" style="--d:1">
+          <div class="dt-stage-card" data-dt="0" onclick="selectDTStage(0)">
+            <div class="dt-stage-num">PHASE 01 · 探索</div>
+            <h3>启发 Inspiration</h3>
+            <p class="card-text">深入真实场景与用户视角，理解问题背景、开展人本观察并提炼设计主题。</p>
+            <div class="dt-chips"><span>理解 Understand</span><span>观察 Observe</span><span>总结 Synthesize</span><span>主题制定</span></div>
+          </div>
+          <div class="dt-stage-card active" data-dt="1" onclick="selectDTStage(1)">
+            <div class="dt-stage-num">PHASE 02 · 设计（本课核心）</div>
+            <h3>构思 Ideation</h3>
+            <p class="card-text">通过头脑风暴、想法聚类与快速原型制作，在“构建—测试—优化”循环中逼近最佳体验。</p>
+            <div class="dt-chips"><span>头脑风暴 Brainstorm</span><span>原型设计 Prototype</span><span>用户测试 Test</span><span>优化完善 Refine</span></div>
+          </div>
+          <div class="dt-stage-card" data-dt="2" onclick="selectDTStage(2)">
+            <div class="dt-stage-num">PHASE 03 · 交付</div>
+            <h3>实施 Implementation</h3>
+            <p class="card-text">进行可行性分析、制定落地行动计划，用清晰的故事讲述将设计价值推向市场。</p>
+            <div class="dt-chips"><span>可行分析</span><span>沟通 Communicate</span><span>行动计划</span><span>故事讲述 Implement</span></div>
+          </div>
+        </div>
+
+        <div class="grid-2-wide anim" style="--d:2; flex:1; align-items:center;">
+          <div class="card white" id="dt-detail-box" style="height:100%; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <span class="badge teal" id="dt-badge">当前聚焦：构思 Ideation 循环</span>
+              <h3 style="font-size:23px; margin:10px 0 8px;" id="dt-heading">为什么 UX 视觉基础决定了原型验证的效率？</h3>
+              <p class="card-text" id="dt-desc">
+                在“构思与原型”阶段，设计师需要把抽象的创意转化为可视、可触、可测试的界面语言。无论是低保真草图还是高保真 Mockup，字体、色彩、图标与排版网格都是将想法清晰传递给用户与研发团队的共同语法。
+              </p>
+            </div>
+            <div style="display:flex; gap:14px; margin-top:14px; padding-top:14px; border-top:1px solid var(--border-subtle);">
+              <div style="flex:1; text-align:center; padding:8px; border-radius:10px; background:var(--bg-tint-crimson);">
+                <strong style="color:var(--accent-crimson); font-size:15.5px; display:block;">用户需求性</strong>
+                <small style="color:var(--ink-secondary); font-size:14px;">Desirability</small>
+              </div>
+              <div style="flex:1; text-align:center; padding:8px; border-radius:10px; background:var(--bg-tint-amber);">
+                <strong style="color:var(--accent-amber); font-size:15.5px; display:block;">商业延续性</strong>
+                <small style="color:var(--ink-secondary); font-size:14px;">Viability</small>
+              </div>
+              <div style="flex:1; text-align:center; padding:8px; border-radius:10px; background:var(--bg-tint-teal);">
+                <strong style="color:var(--accent-teal); font-size:15.5px; display:block;">科技可行性</strong>
+                <small style="color:var(--ink-secondary); font-size:14px;">Feasibility</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="quote-box" style="height:100%; display:flex; flex-direction:column; justify-content:center;">
+            <p>“无论是何种创新，都是来自三个方面的最佳结合点：用户的需求性、商业的延续性以及科技的可行性。”</p>
+            <div class="quote-author">—— Tim Brown · IDEO 前首席执行官</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 03: ROADMAP ==================== -->
+    <section class="slide" data-chapter="00 · 课程导入" data-title="UX 核心视觉要素全景图">
+      <div class="slide-head">
+        <div>
+          <div class="slide-kicker"><span class="k-tag">ESSENTIAL ELEMENTS</span><span>COURSE ROADMAP</span></div>
+          <h2 class="slide-title">UX 设计核心视觉要素 <span class="en">Essential Elements</span></h2>
+        </div>
+        <p class="slide-sub">点击任意模块卡片即可直接跳转对应章节与交互实验室。</p>
+      </div>
+      <div class="slide-body">
+        <div class="roadmap-grid">
+          <div class="roadmap-card anim" style="--d:0; --c:#B81D4E;" onclick="Deck.go(3)">
+            <div>
+              <div class="roadmap-num">01 / FIDELITY</div>
+              <h4>保真度与模型</h4>
+              <p>Lo-fi 低保真草图与 Hi-fi 高保真 Mockup 的演进逻辑与跨学科案例。</p>
+            </div>
+            <span class="badge crimson" style="align-self:flex-start; margin-top:12px;">交互：保真度渐变滑块</span>
+          </div>
+          <div class="roadmap-card anim" style="--d:1; --c:#0E7C7B;" onclick="Deck.go(5)">
+            <div>
+              <div class="roadmap-num">02 / TYPOGRAPHY</div>
+              <h4>字体与排版层次</h4>
+              <p>衬线体 vs 无衬线体、Typeface 与 Font 的本质区别、字体层级与可读性。</p>
+            </div>
+            <span class="badge teal" style="align-self:flex-start; margin-top:12px;">挑战：Kern Type 字距微调</span>
+          </div>
+          <div class="roadmap-card anim" style="--d:2; --c:#D97706;" onclick="Deck.go(9)">
+            <div>
+              <div class="roadmap-num">03 / COLOR</div>
+              <h4>色彩系统与知觉</h4>
+              <p>HSL/HSV、色彩时钟、色彩调和、60-30-10 深大规范、无障碍对比与视觉错觉。</p>
+            </div>
+            <span class="badge amber" style="align-self:flex-start; margin-top:12px;">实验：调色台 & 草莓吸管</span>
+          </div>
+          <div class="roadmap-card anim" style="--d:3; --c:#2563EB;" onclick="Deck.go(15)">
+            <div>
+              <div class="roadmap-num">04 / ICONOGRAPHY</div>
+              <h4>图标符号系统</h4>
+              <p>奥运图标案例、全球化通用符号设计、一致性图标家族与识别度测验。</p>
+            </div>
+            <span class="badge" style="align-self:flex-start; margin-top:12px;">互动：无标签图标直觉测验</span>
+          </div>
+          <div class="roadmap-card anim" style="--d:4; --c:#7C3AED;" onclick="Deck.go(16)">
+            <div>
+              <div class="roadmap-num">05 / IMAGES</div>
+              <h4>图片与视觉氛围</h4>
+              <p>用图像替代冗长文字、激发情感共鸣、契合 UI 气质并塑造品牌差异化。</p>
+            </div>
+            <span class="badge" style="align-self:flex-start; margin-top:12px;">实验：4 种配图氛围切换</span>
+          </div>
+          <div class="roadmap-card anim" style="--d:5; --c:#059669;" onclick="Deck.go(17)">
+            <div>
+              <div class="roadmap-num">06 / LAYOUTS & GRIDS</div>
+              <h4>排版、网格与容器</h4>
+              <p>多端响应式 Layout Grids、Containment 分隔容器与留白负空间。</p>
+            </div>
+            <span class="badge teal" style="align-self:flex-start; margin-top:12px;">实验：网格透视 & 贝塞尔画板</span>
+          </div>
+          <div class="roadmap-card anim" style="--d:6; --c:#DC2626;" onclick="Deck.go(21)">
+            <div>
+              <div class="roadmap-num">07 / PRINCIPLES</div>
+              <h4>核心视觉设计原则</h4>
+              <p>强调、层级、比例分布、统一与变化，以及格式塔心理学 6 大感知法则。</p>
+            </div>
+            <span class="badge crimson" style="align-self:flex-start; margin-top:12px;">挑战：Pixactly 像素直觉</span>
+          </div>
+          <div class="roadmap-card anim" style="--d:7; --c:#0F2537; background:linear-gradient(135deg,#0F2537,#1C3B57); color:#FFF;" onclick="Deck.go(27)">
+            <div>
+              <div class="roadmap-num" style="color:#FCD34D;">08 / CAPSTONE</div>
+              <h4 style="color:#FFF;">知识图谱与测验</h4>
+              <p style="color:rgba(255,255,255,0.78);">串联 7 大设计模块，通过 5 道课堂实战诊断题检验 UX 视觉判断力。</p>
+            </div>
+            <span class="badge" style="align-self:flex-start; margin-top:12px; background:rgba(255,255,255,0.16); color:#FFF;">即时评分 + 答案解析</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 04: FIDELITY ==================== -->
+    <section class="slide" data-chapter="01 · 保真度与模型" data-title="Fidelity 保真度：从低保真到高保真">
+      <div class="slide-head">
+        <div>
+          <div class="slide-kicker"><span class="k-tag">01 / FIDELITY</span><span>LO-FI TO HI-FI</span></div>
+          <h2 class="slide-title">保真度 <span class="en">Fidelity</span></h2>
+        </div>
+        <p class="slide-sub">How closely a design matches the look and feel of the final product（一项设计与最终产品的外观和感觉有多接近）。</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2-wide">
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <div class="card white anim" style="--d:1">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <span class="card-title" style="margin:0;">实时拖动体验保真度演进</span>
+                <span class="badge crimson" id="fidelity-badge">Hi-fi 高保真（100%）</span>
+              </div>
+              <input type="range" id="fidelity-slider" min="0" max="100" value="100" />
+              <div style="display:flex; justify-content:space-between; font-size:14px; color:var(--ink-muted); margin-top:6px; font-family:var(--font-mono);">
+                <span>0% · Lo-fi 手绘草图</span>
+                <span>50% · Mid-fi 灰阶线框</span>
+                <span>100% · Hi-fi 视觉稿</span>
+              </div>
+              <p class="card-text" id="fidelity-explain" style="margin-top:12px;">
+                <strong>高保真度（Hi-fi）</strong>：完整呈现品牌色彩、真实字体、精美图片与组件状态，接近最终上线成品，用于视觉定稿、可用性细测与研发交付。
+              </p>
+            </div>
+
+            <div class="quote-box anim" style="--d:2">
+              <p>“What are the major moments in the journey that will help a person get from A to B?”</p>
+              <div class="quote-author">核心追问：用户从 A 到 B 需要经历哪些关键时刻？先用低保真草图快速验证流程，再提升保真度。</div>
+            </div>
+
+            <div class="card anim" style="--d:3; display:flex; align-items:center; gap:16px; padding:12px 16px;">
+              <div class="img-frame" style="width:168px; height:108px; flex-shrink:0;" onclick="Lightbox.open('assets/sketches_lofi.jpg', 'Lo-fi Sketches 低保真手绘草图')">
+                <img src="assets/sketches_lofi.jpg" alt="Sketches 低保真手绘草图" style="object-fit:cover;" />
+              </div>
+              <div>
+                <span class="badge">Sketches 手绘草图</span>
+                <p class="card-text" style="margin-top:4px; font-size:15px;">成本最低、迭代最快的低保真表达方式，专注于信息结构与关键任务路径，避免过早陷入像素细节。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card anim" style="--d:2; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+            <div class="phone-frame mode-hifi" id="fidelity-phone">
+              <div class="phone-notch"></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-size:13.5px; color:var(--ink-muted);">
+                <strong id="f-nav-brand" style="color:var(--ink-primary);">荔园咖啡 · SZU</strong>
+                <span>9:41</span>
+              </div>
+              <div class="f-hero" id="f-hero-box">
+                <div style="text-align:center;">
+                  <div style="font-size:13.5px; opacity:0.85; letter-spacing:0.06em;" id="f-hero-sub">AUTUMN SPECIAL</div>
+                  <div style="font-size:20.5px; font-weight:800;" id="f-hero-title">荔枝冷萃拿铁</div>
+                </div>
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+                <div class="f-mini-card" style="padding:8px; border-radius:8px; border:1px solid var(--border-subtle); font-size:13.5px;">
+                  <strong>桂花燕麦</strong><br /><span style="color:var(--ink-muted);">¥ 24</span>
+                </div>
+                <div class="f-mini-card" style="padding:8px; border-radius:8px; border:1px solid var(--border-subtle); font-size:13.5px;">
+                  <strong>海盐美式</strong><br /><span style="color:var(--ink-muted);">¥ 19</span>
+                </div>
+              </div>
+              <div class="f-btn" id="f-cta-btn">立即点单 · 预计 3 分钟</div>
+            </div>
+            <p style="font-size:14.5px; color:var(--ink-muted); margin-top:12px;">↑ 拖动左侧滑块观察同一界面的 3 种保真状态</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 05: MOCKUPS ==================== -->
+    <section class="slide" data-chapter="01 · 保真度与模型" data-title="Mockup 模型/模拟图：跨学科案例">
+      <div class="slide-head">
+        <div>
+          <div class="slide-kicker"><span class="k-tag">01 / MOCKUP</span><span>STATIC HI-FI REPRESENTATION</span></div>
+          <h2 class="slide-title">模型 / 模拟图 <span class="en">Mockup</span></h2>
+        </div>
+        <p class="slide-sub">A static, high-fidelity design that is used as a representation of a final product（静态、高保真的最终产品代表）。</p>
+      </div>
+      <div class="slide-body">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;" class="anim" style="--d:0">
+          <div class="tab-group" id="mockup-tabs">
+            <button class="tab-btn active" onclick="selectMockup(0)">01 · 移动应用 UI</button>
+            <button class="tab-btn" onclick="selectMockup(1)">02 · 品牌视觉包装</button>
+            <button class="tab-btn" onclick="selectMockup(2)">03 · 展陈空间模型</button>
+            <button class="tab-btn" onclick="selectMockup(3)">04 · 建筑结构模型</button>
+          </div>
+          <span class="badge teal">点击右侧大图可全屏放大检视</span>
+        </div>
+
+        <div class="grid-2-right anim" style="--d:1; flex:1;">
+          <div class="card white" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <span class="badge crimson" id="mockup-cat">数字产品 · Mobile UI Mockup</span>
+              <h3 style="font-size:25px; margin:12px 0 10px;" id="mockup-title">移动端高保真视觉模拟图</h3>
+              <p class="card-text" id="mockup-desc">
+                展示真实设备屏幕中的配色体系、字体层级、天气图标、登录表单与卡片透视效果。虽然它尚不可交互（Static），却能让团队和利益相关者直观评估最终视觉品质。
+              </p>
+            </div>
+            <div style="margin-top:18px; padding-top:14px; border-top:1px solid var(--border-subtle);">
+              <strong style="font-size:15.5px; color:var(--ink-primary); display:block; margin-bottom:6px;">Mockup 与 Prototype 的区别</strong>
+              <p class="card-text" style="font-size:15px;">
+                • <strong>Mockup（模型/视觉稿）</strong>：静态、高保真，聚焦视觉美感与设计系统。<br />
+                • <strong>Prototype（交互原型）</strong>：可点击、可跳转，聚焦流程反馈与可用性测试。
+              </p>
+            </div>
+          </div>
+
+          <div class="img-frame" id="mockup-frame" style="height:100%; flex:1; min-height:420px; background:#111827;" onclick="Lightbox.open(document.getElementById('mockup-img').src, document.getElementById('mockup-title').textContent)">
+            <img id="mockup-img" src="assets/mockup_app.jpg" alt="Mockup 案例展示" style="object-fit:contain;" />
+            <div class="img-caption">
+              <span id="mockup-cap">Mango App · 高保真移动端视觉模型</span>
+              <span>点击放大 ⤢</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 06: TYPOGRAPHY SERIF VS SANS ==================== -->
+    <section class="slide" data-chapter="02 · 字体与排版" data-title="Typography 字体：衬线体 vs 无衬线体">
+      <div class="slide-head">
+        <div>
+          <div class="slide-kicker"><span class="k-tag teal">02 / TYPOGRAPHY</span><span>TEXT AND FONT</span></div>
+          <h2 class="slide-title">字体分类与气质 <span class="en">Serif vs Sans-Serif</span></h2>
+        </div>
+        <p class="slide-sub">选字三步曲：选择字体类别 → 选择字体气质 → 选择具体字体。</p>
+      </div>
+      <div class="slide-body">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;" class="anim" style="--d:0">
+          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+            <button class="btn btn-primary" id="btn-toggle-serifs" onclick="toggleSerifHighlights()">高亮标注「衬线装饰脚」</button>
+            <input type="text" id="specimen-input" value="Design 雅致" maxlength="14" style="padding:8px 14px; border-radius:999px; border:1px solid var(--border-strong); font-family:var(--font-sans); font-size:15.5px; width:210px; font-size:15px;" placeholder="输入自定义预览文字" />
+          </div>
+          <div class="reading-chip">📚 延伸阅读：《衬线体 PK 无衬线体，优雅与理性的对决》</div>
+        </div>
+
+        <div class="specimen-stage anim" style="--d:1; flex:1;" id="specimen-stage">
+          <div class="specimen-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="badge crimson">Serif · 衬线体</span>
+              <span style="font-size:14.5px; color:var(--ink-muted);">古典 · 雅致 · 权威 · 文学感</span>
+            </div>
+            <div class="specimen-giant" style="font-family: 'Georgia', 'Songti SC', serif;" id="spec-serif">
+              <span class="spec-text">Design 雅致</span>
+              <span class="serif-highlight" style="top:12px; left:-4px;"></span>
+              <span class="serif-highlight" style="bottom:8px; left:22px;"></span>
+              <span class="serif-highlight" style="bottom:8px; right:26px;"></span>
+            </div>
+            <p class="card-text" style="margin-bottom:12px;">笔画末端带有<strong>边角装饰（衬线）</strong>，在纸质印刷长文与奢侈品、文化艺术类品牌中极富仪式感与阅读引导性。</p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <span class="badge" style="font-family:'Times New Roman', serif;">Times New Roman</span>
+              <span class="badge" style="font-family:Georgia, serif;">Georgia</span>
+              <span class="badge" style="font-family:Cambria, Georgia, serif;">Cambria</span>
+              <span class="badge" style="font-family:'Songti SC', serif;">宋体 / 思源宋体</span>
+            </div>
+          </div>
+
+          <div class="specimen-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="badge teal">Sans-Serif · 无衬线体</span>
+              <span style="font-size:14.5px; color:var(--ink-muted);">现代 · 理性 · 清晰 · 屏幕友好</span>
+            </div>
+            <div class="specimen-giant" style="font-family: 'Helvetica Neue', Arial, 'PingFang SC', sans-serif;" id="spec-sans">
+              <span class="spec-text">Design 雅致</span>
+            </div>
+            <p class="card-text" style="margin-bottom:12px;">笔画粗细相对均匀、<strong>无边角装饰</strong>（Sans 即法语“无”）。在数字屏幕小字号下锐利清晰，是绝大多数 UI 界面的默认首选。</p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <span class="badge" style="font-family:Arial, sans-serif;">Arial</span>
+              <span class="badge" style="font-family:Helvetica, Arial, sans-serif;">Helvetica</span>
+              <span class="badge" style="font-family:Verdana, sans-serif;">Verdana</span>
+              <span class="badge" style="font-family:'PingFang SC', sans-serif;">苹方 / 思源黑体</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 07: TYPEFACE VS FONT ==================== -->
+    <section class="slide" data-chapter="02 · 字体与排版" data-title="Typeface vs Font：字体与字型的区别">
+      <div class="slide-head">
+        <div>
+          <div class="slide-kicker"><span class="k-tag teal">02 / TYPOGRAPHY</span><span>TYPEFACE & FONT</span></div>
+          <h2 class="slide-title">字体风格与字型 <span class="en">Typeface vs Font</span></h2>
+        </div>
+        <p class="slide-sub">Helvetica 是一个四口之家（Typeface）；Bold、Regular、Light、Oblique 是家庭中的具体成员（Font）。</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div class="card white anim" style="--d:1">
+              <span class="badge crimson">Typeface（字体 / 字族风格）</span>
+              <p class="card-text" style="margin-top:8px;">
+                <strong>The overall style of a letter.</strong> 由笔画粗细规律、字形轮廓、衬线形态和比例特征所定义的一整套设计风格（如 Helvetica、Roboto、思源黑体）。
+              </p>
+            </div>
+            <div class="card white anim" style="--d:2">
+              <span class="badge teal">Font（字型 / 具体字重与字号版本）</span>
+              <p class="card-text" style="margin-top:8px;">
+                <strong>The size, thickness, and emphasis of letters.</strong> 源自传统铅字印刷的独立铸造模块——例如 <code>Helvetica Bold 24pt</code> 就是一个具体的 Font。
+              </p>
+            </div>
+            <div class="img-frame anim" style="--d:3; flex:1; min-height:220px;" onclick="Lightbox.open('assets/helvetica_family.png', 'The Helvetica Family：Typeface 与 Font 的形象比喻')">
+              <img src="assets/helvetica_family.png" alt="Helvetica Family 图解" />
+              <div class="img-caption"><span>原课件图解：Helvetica 四口之家</span><span>放大 ⤢</span></div>
+            </div>
+          </div>
+
+          <div class="card anim" style="--d:2; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                <h3 style="font-size:19.5px;">互动字族工坊 · Font Inspector</h3>
+                <div class="tab-group">
+                  <button class="tab-btn active" onclick="setTypefaceFamily('sans', this)">Sans-Serif 字族</button>
+                  <button class="tab-btn" onclick="setTypefaceFamily('serif', this)">Serif 字族</button>
+                  <button class="tab-btn" onclick="setTypefaceFamily('mono', this)">Monospace</button>
+                </div>
+              </div>
+
+              <div style="background:#FFF; border:1px solid var(--border-subtle); border-radius:14px; padding:26px 20px; text-align:center; margin-bottom:16px; flex:1; min-height:165px; display:flex; flex-direction:column; justify-content:center;">
+                <div id="font-live-preview" style="font-size:38px; font-weight:700; transition:all 0.2s; color:var(--ink-primary);">
+                  Roboto · 设计体验
+                </div>
+                <div id="font-live-meta" style="font-family:var(--font-mono); font-size:14.5px; color:var(--accent-teal); margin-top:8px;">
+                  Font: Sans-Serif · Weight 700 (Bold) · 38px · Normal
+                </div>
+              </div>
+
+              <div class="slider-row">
+                <span>字重 Weight</span>
+                <input type="range" id="font-weight-slider" min="100" max="900" step="100" value="700" />
+                <span class="mono-val" id="font-weight-val">700</span>
+              </div>
+              <div class="slider-row">
+                <span>字号 Size</span>
+                <input type="range" id="font-size-slider" min="18" max="54" value="38" />
+                <span class="mono-val" id="font-size-val">38px</span>
+              </div>
+              <div style="display:flex; gap:10px; margin-top:10px;">
+                <button class="btn btn-outline" id="btn-font-italic" onclick="toggleFontItalic()" style="flex:1;">切换斜体 Oblique / Italic</button>
+                <button class="btn btn-outline" id="btn-font-track" onclick="toggleFontTracking()" style="flex:1;">切换字距 Tracking</button>
+              </div>
+            </div>
+            <p style="font-size:14.5px; color:var(--ink-muted); margin-top:12px;">💡 在现代数字设计中，中文日常口语常把两者统称为“字体”，但专业团队协作与 Design Token 规范中仍建议精准区分。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 08: WHY TYPOGRAPHY MATTERS ==================== -->
+    <section class="slide" data-chapter="02 · 字体与排版" data-title="为什么字体在 UX 设计中至关重要？">
+      <div class="slide-head">
+        <div>
+          <div class="slide-kicker"><span class="k-tag teal">02 / TYPOGRAPHY</span><span>COURSERA UX FOUNDATIONS</span></div>
+          <h2 class="slide-title">为什么字体很重要？ <span class="en">Why Typography Matters</span></h2>
+        </div>
+        <p class="slide-sub">文字承担着数字界面 80% 以上的信息传递，排版直接决定了用户能否在 3 秒内扫读到关键行动点。</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2-wide">
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div class="card white hoverable anim" style="--d:1">
+              <div class="card-title"><span class="badge crimson">01</span> 建立视觉层次 · Adds Hierarchy</div>
+              <p class="card-text">A typographic hierarchy creates visual cues to show users where to focus and how to find information. 如同报纸的大标题、副标题与正文层级，帮助用户迅速定位信息重点。</p>
+            </div>
+            <div class="card white hoverable anim" style="--d:2">
+              <div class="card-title"><span class="badge teal">02</span> 提升可读性 · Makes Text Easy to Read</div>
+              <p class="card-text">合理的字号、行高（Line-height 1.5–1.7）与每行字数控制，大幅降低用户的视觉疲劳与认知负荷。</p>
+            </div>
+            <div class="card white hoverable anim" style="--d:3">
+              <div class="card-title"><span class="badge amber">03</span> 传递品牌调性 · Matches Brand Guidelines</div>
+              <p class="card-text">不同字体承载着截然不同的情感气质——科技感、人文感、亲和力或高端奢华，让界面与品牌规范浑然一体。</p>
+            </div>
+          </div>
+
+          <div class="card anim" style="--d:2; display:flex; flex-direction:column; justify-content:space-between;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+              <strong style="font-size:17.5px;">对比实验：报纸/文章信息层级</strong>
+              <div class="tab-group">
+                <button class="tab-btn" id="typo-bad-btn" onclick="setTypoDemo(false)">无层级排版</button>
+                <button class="tab-btn active" id="typo-good-btn" onclick="setTypoDemo(true)">有清晰层级</button>
+              </div>
+            </div>
+
+            <div id="typo-demo-paper" style="background:#FFF; border:1px solid var(--border-subtle); border-radius:14px; padding:28px 30px; flex:1; display:flex; flex-direction:column; justify-content:center; transition:all 0.35s;">
+              <div id="td-kicker" style="font-size:13.5px; font-weight:700; letter-spacing:0.1em; color:var(--accent-crimson); text-transform:uppercase; margin-bottom:6px;">DESIGN DAILY · 深圳特刊</div>
+              <div id="td-h1" style="font-family:var(--font-serif); font-size:27px; font-weight:800; line-height:1.25; color:var(--ink-primary); margin-bottom:10px;">好的排版层级，让用户一眼看懂页面重点</div>
+              <div id="td-meta" style="font-size:14.5px; color:var(--ink-muted); margin-bottom:14px; padding-bottom:10px; border-bottom:1px solid var(--border-subtle);">作者：UX 研究组 · 阅读时间 2 分钟</div>
+              <div id="td-body" style="font-size:16px; color:var(--ink-secondary); line-height:1.72; margin-bottom:14px;">
+                当所有文字使用相同的字号与字重时，大脑无法区分标题、元数据与正文，只能被迫逐字阅读。通过拉开字号阶梯、强化字重对比并留出呼吸间距，视线自然按 1→2→3 顺畅滑落。
+              </div>
+              <div id="td-cta" style="display:inline-block; font-size:15px; font-weight:700; color:var(--accent-teal);">阅读完整案例分析 →</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 09: LAB 1 KERN TYPE ==================== -->
+    <section class="slide" data-chapter="02 · 字体与排版" data-title="课堂挑战 01：Kern Type 字距微调实验">
+      <div class="slide-head">
+        <div>
+          <div class="slide-kicker"><span class="k-tag amber">INTERACTIVE LAB 01</span><span>OPTICAL KERNING</span></div>
+          <h2 class="slide-title">字距微调挑战 <span class="en">Kern Type Studio</span></h2>
+        </div>
+        <p class="slide-sub">呼应原课件第 20 页练习：左右拖动中间金色字母（或选中后按键盘方向键），找到视觉最均衡的字距！</p>
+      </div>
+      <div class="slide-body">
+        <div class="kern-board anim" style="--d:1" id="kern-board">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:10px;">
+            <div class="tab-group" style="background:rgba(255,255,255,0.1);">
+              <button class="tab-btn active" style="color:#0F2537;" onclick="loadKernWord(0, this)">关卡 1: WAVE</button>
+              <button class="tab-btn" style="color:rgba(255,255,255,0.8);" onclick="loadKernWord(1, this)">关卡 2: TYPE</button>
+              <button class="tab-btn" style="color:rgba(255,255,255,0.8);" onclick="loadKernWord(2, this)">关卡 3: UXLAB</button>
+            </div>
+            <div style="font-family:var(--font-mono); font-size:15.5px; color:#5EEAD4;" id="kern-score-display">拖动中间金色字母开始微调</div>
+          </div>
+
+          <div class="kern-word-stage" id="kern-stage"></div>
+
+          <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+            <button class="btn btn-teal" onclick="checkKernScore()">检验视觉均衡度 · Check Score</button>
+            <button class="btn btn-outline" style="background:rgba(255,255,255,0.1); color:#FFF; border-color:rgba(255,255,255,0.25);" onclick="resetKernWord()">重置本关</button>
+            <a class="btn btn-outline" style="background:transparent; color:#FCD34D; border-color:rgba(252,211,77,0.45);" href="https://type.method.ac/" target="_blank" rel="noopener">打开原版 type.method.ac ↗</a>
+          </div>
+        </div>
+        <div class="grid-3 anim" style="--d:2; margin-top:16px;">
+          <div class="card"><strong style="font-size:16px;">什么是 Kerning（字偶间距）？</strong><p class="card-text" style="font-size:15px; margin-top:4px;">调整特定相邻两个字母之间的空白（如 A 与 V），使整体视觉面积均匀，而非机械等距。</p></div>
+          <div class="card"><strong style="font-size:16px;">为什么数学等距 ≠ 视觉均衡？</strong><p class="card-text" style="font-size:15px; margin-top:4px;">斜边字母（W、A、V）和圆弧字母（O、C）天然带有负空间，需要设计师以肉眼平衡光感。</p></div>
+          <div class="card"><strong style="font-size:16px;">大字号标题尤为关键</strong><p class="card-text" style="font-size:15px; margin-top:4px;">Logo、海报与 App 主标题放大后，任何微小字距失衡都会被成倍放大，暴露设计粗糙感。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 10: COLOR HSL / HSV & SYSTEMS ==================== -->
+    <section class="slide" data-chapter="03 · 色彩系统与知觉" data-title="Color 色彩基础：HSL / HSV 与色彩系统">
+      <div class="slide-head">
+        <div>
+          <div class="slide-kicker"><span class="k-tag amber">03 / COLOR</span><span>HSL · HSV · COLOR SYSTEMS</span></div>
+          <h2 class="slide-title">色彩三要素与色彩系统 <span class="en">HSL & Color Models</span></h2>
+        </div>
+        <p class="slide-sub">理解色相（H）、饱和度/纯度（S）与明度（L/V），打通数字屏幕（RGB/HEX/HSL）与印刷（CMYK/PANTONE）。</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2-wide">
+          <div class="card white anim" style="--d:1; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div class="color-preview-swatch" id="hsl-swatch" style="background:hsl(341, 73%, 42%); color:#FFF;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span style="font-size:14.5px; font-weight:700; opacity:0.88;">LIVE COLOR STUDIO</span>
+                  <span class="badge" id="hsl-wcag-badge" style="background:rgba(255,255,255,0.22); color:#FFF;">白字对比度：6.8:1 (AA✓)</span>
+                </div>
+                <div>
+                  <div id="hsl-hex-out" style="font-family:var(--font-mono); font-size:34px; font-weight:800;">#B81D4E</div>
+                  <div id="hsl-rgb-out" style="font-family:var(--font-mono); font-size:14.5px; opacity:0.9;">RGB(184, 29, 78) · CMYK(0%, 84%, 58%, 28%)</div>
+                </div>
+              </div>
+
+              <div style="margin-top:18px;">
+                <div class="slider-row">
+                  <span>色相 Hue</span>
+                  <input type="range" id="hsl-h" min="0" max="360" value="341" style="background:linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00);" />
+                  <span class="mono-val" id="hsl-h-val">341°</span>
+                </div>
+                <div class="slider-row">
+                  <span>纯度 Sat</span>
+                  <input type="range" id="hsl-s" min="0" max="100" value="73" />
+                  <span class="mono-val" id="hsl-s-val">73%</span>
+                </div>
+                <div class="slider-row">
+                  <span>明度 Light</span>
+                  <input type="range" id="hsl-l" min="5" max="95" value="42" />
+                  <span class="mono-val" id="hsl-l-val">42%</span>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:8px;">
+              <a class="btn btn-outline" href="https://redketchup.io/color-picker" target="_blank" rel="noopener" style="font-size:14.5px; padding:7px 14px;">打开原课件取色器 RedKetchup ↗</a>
+              <span class="reading-chip" style="padding:6px 11px; font-size:14px;">📚 阅读：《什么是 RGB、HEX、HSL？》</span>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div class="img-frame anim" style="--d:2; flex:1; min-height:320px; display:flex; flex-direction:column;" onclick="Lightbox.open('assets/hsv_cone.png', 'HSV 色彩圆锥模型（色相 H · 饱和度 S · 明度 V）')">
+              <img src="assets/hsv_cone.png" alt="HSV 色彩圆锥模型" />
+              <div class="img-caption"><span>HSV 三维色彩模型</span><span>放大 ⤢</span></div>
+            </div>
+            <div class="card anim" style="--d:3; flex:1;">
+              <strong style="font-size:16.5px; display:block; margin-bottom:8px;">四大常用色彩系统速查</strong>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:14.5px;">
+                <div style="background:#FFF; padding:8px 10px; border-radius:8px; border:1px solid var(--border-subtle);">
+                  <strong style="color:var(--accent-teal);">RGB / HEX</strong><br /><span style="color:var(--ink-secondary);">屏幕发光加色模式，UI 与网页开发标准。</span>
+                </div>
+                <div style="background:#FFF; padding:8px 10px; border-radius:8px; border:1px solid var(--border-subtle);">
+                  <strong style="color:var(--accent-crimson);">CMYK</strong><br /><span style="color:var(--ink-secondary);">青品黄黑油墨减色模式，用于实体印刷。</span>
+                </div>
+                <div style="background:#FFF; padding:8px 10px; border-radius:8px; border:1px solid var(--border-subtle);">
+                  <strong style="color:var(--accent-amber);">PANTONE 潘通</strong><br /><span style="color:var(--ink-secondary);">全球专色标准色卡，保障品牌跨材质色准。</span>
+                </div>
+                <div style="background:#FFF; padding:8px 10px; border-radius:8px; border:1px solid var(--border-subtle);">
+                  <strong>LAB 色彩空间</strong><br /><span style="color:var(--ink-secondary);">基于人眼生理感知的设备无关广色域模型。</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 11: LEATRICE EISEMAN COLOR CLOCK ==================== -->
+    <section class="slide" data-chapter="03 · 色彩系统与知觉" data-title="Leatrice Eiseman 色彩时钟理论">
+      <div class="slide-head">
+        <div>
+          <div class="slide-kicker"><span class="k-tag amber">03 / COLOR THEORY</span><span>COLOR CLOCK</span></div>
+          <h2 class="slide-title">Leatrice Eiseman 色彩时钟理论 <span class="en">Color Clock</span></h2>
+        </div>
+        <p class="slide-sub">以一天中自然光线的变化为隐喻，用 H/S/V 特征系统归类 4 大色彩情绪时段，建立自然和谐的配色直觉。</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2-right">
+          <div class="img-frame anim" style="--d:1; height:100%; flex:1; min-height:420px;" onclick="Lightbox.open('assets/eiseman_color_clock.jpg', 'Leatrice Eiseman 色彩时钟理论色卡')">
+            <img src="assets/eiseman_color_clock.jpg" alt="Leatrice Eiseman 色彩时钟理论" />
+            <div class="img-caption"><span>Pantone 权威色彩时钟色卡</span><span>放大 ⤢</span></div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div class="grid-2 anim" style="--d:1; height:auto; gap:10px;">
+              <button class="gestalt-tab active" data-clock="0" onclick="selectClock(0)">
+                <strong>🌅 Sunrise 日出时段</strong>
+                <small>偏冷调 / 柔和新生</small>
+              </button>
+              <button class="gestalt-tab" data-clock="1" onclick="selectClock(1)">
+                <strong>☀️ Sunlight 阳光时段</strong>
+                <small>偏中性 / 明亮活力</small>
+              </button>
+              <button class="gestalt-tab" data-clock="2" onclick="selectClock(2)">
+                <strong>🌇 Sunset 日落时段</strong>
+                <small>偏暖调 / 深沉温馨</small>
+              </button>
+              <button class="gestalt-tab" data-clock="3" onclick="selectClock(3)">
+                <strong>🌗 Crossovers 交错时段</strong>
+                <small>万能中性色 / 过渡平衡</small>
+              </button>
+            </div>
+
+            <div class="card white anim" style="--d:2; flex:1; display:flex; flex-direction:column; justify-content:space-between;" id="clock-detail-card">
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <h3 id="clock-title" style="font-size:23px;">Sunrise（日出时段）· 偏冷与柔和新生</h3>
+                  <span class="badge crimson" id="clock-tag">清晨情绪</span>
+                </div>
+                <p class="card-text" id="clock-desc" style="margin-top:8px;">
+                  代表清晨的色彩，通常表现为柔和、通透、充满新生与希望的色调。在视觉上带有细腻冷调或柔和粉红、淡橙、浅水蓝，适合轻盈、健康、疗愈与清晨生活方式类产品。
+                </p>
+                <div style="margin-top:14px; display:grid; grid-template-columns:repeat(3,1fr); gap:10px;">
+                  <div style="background:var(--bg-canvas); padding:10px; border-radius:10px;">
+                    <small style="color:var(--ink-muted); display:block;">色相 Hue</small>
+                    <strong id="clock-h" style="font-size:15.5px;">粉红 / 浅蓝 / 淡黄</strong>
+                  </div>
+                  <div style="background:var(--bg-canvas); padding:10px; border-radius:10px;">
+                    <small style="color:var(--ink-muted); display:block;">饱和度 Saturation</small>
+                    <strong id="clock-s" style="font-size:15.5px;">中等偏柔和</strong>
+                  </div>
+                  <div style="background:var(--bg-canvas); padding:10px; border-radius:10px;">
+                    <small style="color:var(--ink-muted); display:block;">明度 Value/Light</small>
+                    <strong id="clock-v" style="font-size:15.5px;">较高（通透明亮）</strong>
+                  </div>
+                </div>
+              </div>
+              <div class="palette-strip" id="clock-swatches" style="margin-top:14px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 12: COLOUR HARMONIES ==================== -->
+    <section class="slide" data-chapter="03 · 色彩系统与知觉" data-title="Colour Harmonies 色彩调和生成器">
+      <div class="slide-head">
+        <div>
+          <div class="slide-kicker"><span class="k-tag amber">03 / COLOR HARMONIES</span><span>COLOR WHEEL</span></div>
+          <h2 class="slide-title">色彩调和与配色规律 <span class="en">Colour Harmonies</span></h2>
+        </div>
+        <p class="slide-sub">旋转色相环，实时生成互补色、三色配色、邻近色与单色渐变方案，点击色块可一键复制 HEX。</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2-right">
+          <div class="card white anim" style="--d:1; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+            <svg id="harmony-wheel" viewBox="0 0 260 260" style="width:330px; height:330px; max-width:100%; cursor:pointer;"></svg>
+            <div style="width:100%; margin-top:14px;">
+              <div class="slider-row" style="margin-bottom:0;">
+                <span>基准色相</span>
+                <input type="range" id="harmony-hue" min="0" max="359" value="340" style="background:linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00);" />
+                <span class="mono-val" id="harmony-hue-val">340°</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div class="tab-group anim" style="--d:1" id="harmony-tabs">
+              <button class="tab-btn active" onclick="setHarmonyMode('complementary', this)">互补色 Complementary</button>
+              <button class="tab-btn" onclick="setHarmonyMode('triadic', this)">三色 Triadic</button>
+              <button class="tab-btn" onclick="setHarmonyMode('analogous', this)">邻近色 Analogous</button>
+              <button class="tab-btn" onclick="setHarmonyMode('monochromatic', this)">单色 Monochromatic</button>
+            </div>
+
+            <div class="card white anim" style="--d:2; flex:1; display:flex; flex-direction:column; justify-content:space-between;">
+              <div>
+                <h3 id="harmony-title" style="font-size:23px; margin-bottom:6px;">Complementary 互补色（色轮 180° 对立）</h3>
+                <p class="card-text" id="harmony-desc">
+                  色轮上正相对立的两种色彩，具有最强的视觉冲突与醒目度。在 UX 界面中常用于“主色调 + 关键行动按钮（CTA）”的高对比强调，但应控制面积比例避免刺眼。
+                </p>
+              </div>
+              <div>
+                <div style="font-size:14.5px; color:var(--ink-muted); margin-bottom:6px;">生成的调和色板（点击色块复制 HEX）：</div>
+                <div class="palette-strip" id="harmony-swatches"></div>
+              </div>
+              <div id="harmony-mini-ui" style="margin-top:16px; border-radius:12px; padding:14px 18px; display:flex; align-items:center; justify-content:space-between; border:1px solid var(--border-subtle);">
+                <div>
+                  <strong style="font-size:16.5px; display:block;" id="hm-ui-title">实时 UI 配色预览卡片</strong>
+                  <span style="font-size:14.5px; opacity:0.8;" id="hm-ui-sub">观察不同调和方案在真实按钮与标签上的协调度</span>
+                </div>
+                <span id="hm-ui-btn" style="padding:8px 16px; border-radius:999px; font-size:15px; font-weight:700;">主行动 CTA</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 13: 60-30-10 RULE & SZU CASE ==================== -->
+    <section class="slide" data-chapter="03 · 色彩系统与知觉" data-title="60-30-10 黄金配色法则与深大规范">
+      <div class="slide-head">
+        <div>
+          <div class="slide-kicker"><span class="k-tag crimson">03 / 60-30-10 RULE</span><span>SHENZHEN UNIVERSITY VI</span></div>
+          <h2 class="slide-title">60-30-10 配色法则 <span class="en">60-30-10 Rule</span></h2>
+        </div>
+        <p class="slide-sub">60% 低饱和中性主色 + 30% 辅助互补色 + 10% 视觉焦点强调色，是界面保持克制与层次的黄金公式。</p>
+      </div>
+      <div class="slide-body">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;" class="anim" style="--d:0">
+          <div class="tab-group" id="rule-presets">
+            <button class="tab-btn active" onclick="apply603010('szu1', this)">深大方案 A（荔枝红主调）</button>
+            <button class="tab-btn" onclick="apply603010('szu2', this)">深大方案 B（银灰主调）</button>
+            <button class="tab-btn" onclick="apply603010('editorial', this)">本课件配色（暖象牙）</button>
+            <button class="tab-btn" onclick="apply603010('tech', this)">极简蓝科技风</button>
+          </div>
+          <button class="btn btn-outline" style="font-size:14.5px; padding:6px 14px;" onclick="Lightbox.open('assets/szu_color_system.jpg', '深圳大学标准色及辅助色 60-30-10 搭配规范')">查看深大原版 VI 规范图 ⤢</button>
+        </div>
+
+        <div class="ratio-bar anim" style="--d:1">
+          <div class="ratio-seg" id="seg-60" style="width:60%; background:#8E1442; color:#FFF;">60% 主色 Neutral/Base</div>
+          <div class="ratio-seg" id="seg-30" style="width:30%; background:#B5B7BC; color:#0F2537;">30% 辅助色</div>
+          <div class="ratio-seg" id="seg-10" style="width:10%; background:#B59461; color:#FFF;">10%</div>
+        </div>
+
+        <div class="grid-2-wide anim" style="--d:2; flex:1;">
+          <div class="ui-sim-card" id="sim-603010" style="display:flex; flex-direction:column;">
+            <div id="sim-header" style="padding:16px 22px; display:flex; justify-content:space-between; align-items:center;">
+              <strong style="font-size:18.5px;">深圳大学 · 智慧校园 UX 门户</strong>
+              <span id="sim-accent-pill" style="padding:5px 12px; border-radius:999px; font-size:14.5px; font-weight:700;">10% 强调按钮</span>
+            </div>
+            <div id="sim-body" style="padding:26px 28px; flex:1; align-items:center; display:grid; grid-template-columns:1.2fr 0.8fr; gap:16px;">
+              <div>
+                <h4 style="font-size:20.5px; margin-bottom:8px;">用比例控制视觉节奏</h4>
+                <p style="font-size:15.5px; opacity:0.86; line-height:1.6;">
+                  观察页面如何将 60% 留给大面积主背景，30% 用于次级信息模块与导航区，最后仅把最珍贵的 10% 留给关键行动点（CTA）、提醒徽章与核心数据。
+                </p>
+                <div style="margin-top:16px; display:flex; gap:10px;">
+                  <span id="sim-cta-btn" style="padding:9px 18px; border-radius:10px; font-size:15.5px; font-weight:700; display:inline-block;">立即选课 (10%)</span>
+                  <span id="sim-sec-btn" style="padding:9px 16px; border-radius:10px; font-size:15.5px; font-weight:600; display:inline-block;">查看课表</span>
+                </div>
+              </div>
+              <div id="sim-side-card" style="border-radius:12px; padding:14px;">
+                <strong style="font-size:15.5px; display:block; margin-bottom:8px;">30% 辅助模块</strong>
+                <div style="font-size:14.5px; opacity:0.88; line-height:1.7;">
+                  • PANTONE 208C 荔枝红<br />
+                  • PANTONE 877C 科技灰<br />
+                  • PANTONE 874C 荣誉金
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card white" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <h4 style="font-size:18.5px; margin-bottom:12px;">自定义实时调色（试试打破或遵循比例）</h4>
+              <div style="display:flex; flex-direction:column; gap:12px;">
+                <label style="display:flex; align-items:center; justify-content:space-between; font-size:15.5px; font-weight:600;">
+                  <span>60% 主背景 / 基调色</span>
+                  <input type="color" id="pick-60" value="#8E1442" style="width:52px; height:32px; border:none; border-radius:6px; cursor:pointer;" />
+                </label>
+                <label style="display:flex; align-items:center; justify-content:space-between; font-size:15.5px; font-weight:600;">
+                  <span>30% 辅助 / 次级面板色</span>
+                  <input type="color" id="pick-30" value="#B5B7BC" style="width:52px; height:32px; border:none; border-radius:6px; cursor:pointer;" />
+                </label>
+                <label style="display:flex; align-items:center; justify-content:space-between; font-size:15.5px; font-weight:600;">
+                  <span>10% 视觉焦点强调色</span>
+                  <input type="color" id="pick-10" value="#B59461" style="width:52px; height:32px; border:none; border-radius:6px; cursor:pointer;" />
+                </label>
+              </div>
+            </div>
+            <div style="margin-top:14px; padding:12px; border-radius:10px; background:var(--bg-canvas); font-size:15px; color:var(--ink-secondary);">
+              💡 <strong>Meta 彩蛋</strong>：你正在浏览的这份 HTML 课件本身也严格践行了 60% 暖象牙纸底 + 30% 深海蓝墨文字 + 10% 荔枝红/青绿点缀！
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 14: WHY COLOR MATTERS & ACCESSIBILITY ==================== -->
+    <section class="slide" data-chapter="03 · 色彩系统与知觉" data-title="色彩的 UX 价值：品牌心理与无障碍对比度">
+      <div class="slide-head">
+        <div>
+          <div class="slide-kicker"><span class="k-tag amber">03 / COLOR IN UX</span><span>BRANDING & ACCESSIBILITY</span></div>
+          <h2 class="slide-title">为什么色彩在 UX 中至关重要？ <span class="en">Psychology & WCAG</span></h2>
+        </div>
+        <p class="slide-sub">1) Add Emphasis 强调 · 2) Communicate Branding 沟通品牌 · 3) Impact Accessibility 影响无障碍性（Source: CDC）。</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong style="font-size:17px;">点击色彩查看情感心理学与代表品牌</strong>
+              <button class="btn btn-outline" style="font-size:14px; padding:4px 10px;" onclick="Lightbox.open('assets/brand_colors.jpg', '国际经典品牌主色归类')">品牌案例大图 ⤢</button>
+            </div>
+            <div class="psy-grid anim" style="--d:1" id="psy-grid"></div>
+            <div class="card white anim" style="--d:2" id="psy-detail">
+              <strong id="psy-title" style="font-size:17.5px;">红色 Red — 热情 · 力量 · 紧迫感</strong>
+              <p id="psy-desc" class="card-text" style="font-size:15px; margin-top:4px;">常见品牌：Coca-Cola、Virgin、Qantas。在 UI 中常用于激发食欲、限时促销及危险/报错提示。</p>
+            </div>
+            <div class="reading-chip anim" style="--d:3">🎬 延伸阅读：《视听语言赏析｜如何分析电影中的色彩？》</div>
+          </div>
+
+          <div class="card white anim" style="--d:2; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <strong style="font-size:17.5px;">无障碍对比度实验室 · WCAG 2.1</strong>
+                <div class="tab-group">
+                  <button class="tab-btn active" onclick="setContrastPreset('good', this)">高对比度范例</button>
+                  <button class="tab-btn" onclick="setContrastPreset('bad', this)">低对比度反例</button>
+                  <button class="tab-btn" onclick="setContrastPreset('dark', this)">深色模式</button>
+                </div>
+              </div>
+
+              <div id="a11y-card" style="border-radius:12px; padding:24px 26px; border:1px solid var(--border-subtle); flex:1; transition:all 0.28s; background:#FFFFFF; color:#0F2537;">
+                <h4 style="font-size:23px; font-weight:800; margin-bottom:8px;">Design Sprint Planning</h4>
+                <p style="font-size:15.5px; font-style:italic; font-weight:700; margin-bottom:6px;">Prep List</p>
+                <ul style="font-size:15px; padding-left:18px; line-height:1.65;">
+                  <li>User research & Call in the experts</li>
+                  <li>Find the right space & Gather supplies</li>
+                  <li>Establish sprint rules & Plan introductions</li>
+                </ul>
+              </div>
+
+              <div style="display:flex; gap:12px; margin-top:12px; align-items:center; flex-wrap:wrap;">
+                <label style="font-size:14.5px; font-weight:600; display:flex; align-items:center; gap:6px;">背景 <input type="color" id="a11y-bg" value="#FFFFFF" /></label>
+                <label style="font-size:14.5px; font-weight:600; display:flex; align-items:center; gap:6px;">文字 <input type="color" id="a11y-fg" value="#0F2537" /></label>
+                <span class="badge teal" id="a11y-ratio-badge">对比度 15.2 : 1 · WCAG AAA 通过 ✓</span>
+              </div>
+            </div>
+
+            <div style="margin-top:12px; padding-top:10px; border-top:1px solid var(--border-subtle); display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:14.5px; color:var(--ink-secondary);">模拟色弱/灰度视角检查可读性：</span>
+              <button class="btn btn-outline" id="btn-gray-sim" style="font-size:14.5px; padding:5px 12px;" onclick="toggleGraySim()">开启灰度模拟</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 15: LAB 2 COLOR ILLUSIONS ==================== -->
+    <section class="slide" data-chapter="03 · 色彩系统与知觉" data-title="课堂实验 02：色彩恒常性与视觉错觉">
+      <div class="slide-head">
+        <div>
+          <div class="slide-kicker"><span class="k-tag crimson">INTERACTIVE LAB 02</span><span>COLOR CONSTANCY ILLUSION</span></div>
+          <h2 class="slide-title">你看到的真的是“红色”吗？ <span class="en">Science of Illusions</span></h2>
+        </div>
+        <p class="slide-sub">大脑会根据环境光假设自动“纠偏颜色”（色彩恒常性）。这意味着界面中的任何色彩都不是孤立存在的！</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <!-- Left: The Dress -->
+          <div class="card white anim" style="--d:1; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <strong style="font-size:17.5px;">实验 A：蓝黑裙子 vs 白金裙子</strong>
+                <button class="btn btn-outline" style="font-size:14px; padding:4px 10px;" onclick="Lightbox.open('assets/dress_reveal.jpg', '蓝黑 vs 白金裙子视觉对比揭秘')">揭晓原图对比 ⤢</button>
+              </div>
+              <div style="position:relative; flex:1; min-height:260px; border-radius:12px; overflow:hidden; border:1px solid var(--border-subtle); background:#111;">
+                <img id="dress-img" src="assets/dress_illusion.jpg" alt="蓝黑还是白金裙子" style="width:100%; height:100%; object-fit:contain; transition:filter 0.15s;" />
+              </div>
+              <div class="slider-row" style="margin-top:12px; margin-bottom:8px;">
+                <span>环境光偏移</span>
+                <input type="range" id="dress-light" min="60" max="155" value="100" />
+                <span class="mono-val" id="dress-light-val">100%</span>
+              </div>
+            </div>
+            <div style="display:flex; gap:10px; align-items:center;">
+              <button class="btn btn-primary" style="flex:1; font-size:14.5px; padding:8px;" onclick="voteDress('blue')">我看到 蓝黑 (<span id="vote-blue">0</span>)</button>
+              <button class="btn btn-outline" style="flex:1; font-size:14.5px; padding:8px;" onclick="voteDress('white')">我看到 白金 (<span id="vote-white">0</span>)</button>
+            </div>
+          </div>
+
+          <!-- Right: WIRED Strawberries Eyedropper -->
+          <div class="card white anim" style="--d:2; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <strong style="font-size:17.5px;">实验 B：WIRED 零红色像素的“红草莓”</strong>
+                <span class="badge teal">点击草莓吸管采样</span>
+              </div>
+              <p class="card-text" style="font-size:14.5px; margin-bottom:10px;">
+                “Why Your Brain Thinks These Strawberries Are Red” — 在青色滤镜画面中，大脑自动扣除青光，把<strong>纯灰色像素</strong>脑补成了鲜红草莓！
+              </p>
+              <div style="position:relative; border-radius:12px; overflow:hidden; border:1px solid var(--border-subtle);">
+                <canvas id="strawberry-canvas" width="560" height="255" style="width:100%; height:255px; display:block; cursor:crosshair;"></canvas>
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:12px; margin-top:10px; padding:10px 12px; border-radius:10px; background:var(--bg-canvas);">
+              <div id="straw-swatch" style="width:40px; height:40px; border-radius:10px; background:#6D8686; border:2px solid #FFF; box-shadow:var(--shadow-sm); flex-shrink:0;"></div>
+              <div style="font-size:14.5px;">
+                <strong id="straw-readout" style="font-family:var(--font-mono); color:var(--ink-primary);">点击画布任意草莓位置取色</strong>
+                <div id="straw-note" style="color:var(--ink-secondary);">实际采样通道：你会发现 R 值甚至低于 G 和 B（毫无红色！）</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 16: ICONOGRAPHY ==================== -->
+    <section class="slide" data-chapter="04 · 图标与图片" data-title="Iconography 图标系统与跨文化设计">
+      <div class="slide-head">
+        <div>
+          <div class="slide-kicker"><span class="k-tag teal">04 / ICONOGRAPHY</span><span>VISUAL SYMBOL SYSTEM</span></div>
+          <h2 class="slide-title">图标系统 <span class="en">Iconography</span></h2>
+        </div>
+        <p class="slide-sub">与特定主题或操作关联的图形符号系统——跨越语言障碍、指引页面流转、大幅节省宝贵屏幕空间。</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3 anim" style="--d:0; margin-bottom:14px;">
+          <div class="card" style="padding:13px 16px;"><strong>🌍 沟通全球用户</strong><p class="card-text" style="font-size:14.5px;">Icons support global audiences，降低跨语言理解成本。</p></div>
+          <div class="card" style="padding:13px 16px;"><strong>🧭 引导页面切换</strong><p class="card-text" style="font-size:14.5px;">Create easy transitions，帮助用户快速识别导航入口。</p></div>
+          <div class="card" style="padding:13px 16px;"><strong>📐 节省界面占位</strong><p class="card-text" style="font-size:14.5px;">Limit wasted space，在紧凑的移动端显著提升信息密度。</p></div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;" class="anim" style="--d:1">
+          <div class="tab-group" id="icon-case-tabs">
+            <button class="tab-btn active" onclick="selectIconCase(0, this)">奥运图标美学（2008 vs 2020）</button>
+            <button class="tab-btn" onclick="selectIconCase(1, this)">日常与品牌家族（Google）</button>
+            <button class="tab-btn" onclick="selectIconCase(2, this)">统一风格图标库（Bold Sets）</button>
+            <button class="tab-btn" onclick="selectIconCase(3, this)">互动：无文字图标直觉测验</button>
+          </div>
+        </div>
+
+        <div id="icon-case-stage" class="anim" style="--d:2; flex:1; min-height:320px; display:flex; flex-direction:column;"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 17: IMAGES IN UX ==================== -->
+    <section class="slide" data-chapter="04 · 图标与图片" data-title="Images 图片在 UX 界面中的四种力量">
+      <div class="slide-head">
+        <div>
+          <div class="slide-kicker"><span class="k-tag crimson">05 / IMAGES</span><span>VISUAL STORYTELLING</span></div>
+          <h2 class="slide-title">图片的力量 <span class="en">Images in UX</span></h2>
+        </div>
+        <p class="slide-sub">好的配图不仅“好看”，更是情绪触发器、信息压缩包和产品差异化的第一视觉锚点。</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2-right">
+          <div style="display:flex; flex-direction:column; gap:11px;">
+            <div class="card white hoverable anim" style="--d:1; padding:14px 18px;">
+              <strong style="font-size:17px; color:var(--accent-crimson);">01 · 无需文字即可传达信息</strong>
+              <p class="card-text" style="font-size:15px;">Communicate a message without using words —— 人脑处理图像的速度远快于长篇文案。</p>
+            </div>
+            <div class="card white hoverable anim" style="--d:2; padding:14px 18px;">
+              <strong style="font-size:17px; color:var(--accent-teal);">02 · 唤起用户的情感共鸣</strong>
+              <p class="card-text" style="font-size:15px;">Create an emotional response from users —— 温暖光影、人物表情或治愈插画直击人心。</p>
+            </div>
+            <div class="card white hoverable anim" style="--d:3; padding:14px 18px;">
+              <strong style="font-size:17px; color:var(--accent-amber);">03 · 契合整体界面风格</strong>
+              <p class="card-text" style="font-size:15px;">Fit the user interface —— 图片的构图比例、明度与色调必须和排版系统融为一体。</p>
+            </div>
+            <div class="card white hoverable anim" style="--d:4; padding:14px 18px;">
+              <strong style="font-size:17px; color:var(--ink-primary);">04 · 建立竞品差异化</strong>
+              <p class="card-text" style="font-size:15px;">Set a product apart from the competition —— 原创摄影或专属插画语言是极难复制的品牌护城河。</p>
+            </div>
+          </div>
+
+          <div class="card anim" style="--d:2; display:flex; flex-direction:column; justify-content:space-between;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+              <strong style="font-size:17px;">互动对比：同一 App 更换 4 种配图氛围</strong>
+              <div class="tab-group">
+                <button class="tab-btn active" onclick="setImageMood('photo', this)">实拍摄影</button>
+                <button class="tab-btn" onclick="setImageMood('editorial', this)">扁平插画</button>
+                <button class="tab-btn" onclick="setImageMood('3d', this)">极简 3D</button>
+                <button class="tab-btn" onclick="setImageMood('none', this)">无配图</button>
+              </div>
+            </div>
+
+            <div style="background:#FFF; border-radius:16px; overflow:hidden; border:1px solid var(--border-subtle); box-shadow:var(--shadow-md); flex:1; display:flex; flex-direction:column;">
+              <div id="mood-visual-wrap" style="flex:1; min-height:270px; background:var(--bg-subtle); position:relative; overflow:hidden;">
+                <img id="mood-img" src="assets/mood_photo.jpg" alt="App 视觉风格对比" style="width:100%; height:100%; object-fit:cover; transition:all 0.35s;" />
+              </div>
+              <div style="padding:16px 20px; display:flex; justify-content:space-between; align-items:center; gap:12px;">
+                <div>
+                  <span class="badge crimson" id="mood-badge">真实生活方式 · 信任感与质感</span>
+                  <h4 style="font-size:19.5px; margin-top:6px;">Morning Roastery · 今日手冲推荐</h4>
+                  <p style="font-size:15px; color:var(--ink-secondary); margin-top:2px;" id="mood-note">真实光影摄影传递手作温度与高品质，极适合精品零售、餐饮与旅行体验产品。</p>
+                </div>
+                <button class="btn btn-primary" style="flex-shrink:0;">探索风味</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 18: LAYOUTS & GRIDS ==================== -->
+    <section class="slide" data-chapter="05 · 排版、网格与留白" data-title="Layouts & Grids：多端响应式网格系统">
+      <div class="slide-head">
+        <div>
+          <div class="slide-kicker"><span class="k-tag teal">06 / LAYOUTS & GRIDS</span><span>RESPONSIVE STRUCTURE</span></div>
+          <h2 class="slide-title">排版与布局网格 <span class="en">Layouts & Grids</span></h2>
+        </div>
+        <p class="slide-sub">交叉网格线将页面划分为有序模块，让文字、图标与图片在不同屏幕尺寸下都保持精准对齐与呼吸感。</p>
+      </div>
+      <div class="slide-body">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;" class="anim" style="--d:0">
+          <div class="tab-group" id="grid-device-tabs">
+            <button class="tab-btn" onclick="setGridDevice('watch', this)">Watch (1 列)</button>
+            <button class="tab-btn" onclick="setGridDevice('phone', this)">Phone (4 列)</button>
+            <button class="tab-btn" onclick="setGridDevice('tablet', this)">Tablet (8 列)</button>
+            <button class="tab-btn active" onclick="setGridDevice('web', this)">Website (12 列)</button>
+          </div>
+          <div style="display:flex; align-items:center; gap:14px;">
+            <label style="font-size:15px; font-weight:600; display:flex; align-items:center; gap:6px; cursor:pointer;">
+              <input type="checkbox" id="toggle-grid-overlay" checked /> 显示 Figma 粉色网格透视
+            </label>
+            <button class="btn btn-outline" style="font-size:14px; padding:5px 12px;" onclick="Lightbox.open('assets/layout_grids_orig.png', 'Layout Grids 多端参考')">多端对比说明</button>
+          </div>
+        </div>
+
+        <div class="card anim" style="--d:1; flex:1; display:flex; flex-direction:column; justify-content:center; position:relative;">
+          <div class="grid-device-shell" id="grid-shell" style="width:100%;">
+            <div class="grid-overlay-cols" id="grid-overlay"></div>
+            <div class="grid-demo-content" id="grid-content"></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px; font-size:15px; color:var(--ink-secondary); flex-wrap:wrap; gap:10px;">
+            <span id="grid-spec-readout" style="font-family:var(--font-mono); color:var(--accent-crimson); font-weight:600;">Desktop 12-Column Grid · Gutter 16px · Margin 14px</span>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span>列间距 Gutter:</span>
+              <input type="range" id="grid-gutter-slider" min="4" max="24" value="14" style="width:120px;" />
+              <span class="mono-val" id="grid-gutter-val">14px</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 19: CONTAINMENT ==================== -->
+    <section class="slide" data-chapter="05 · 排版、网格与留白" data-title="Containment 分隔容器：四种视觉边界手法">
+      <div class="slide-head">
+        <div>
+          <div class="slide-kicker"><span class="k-tag teal">06 / CONTAINMENT</span><span>VISUAL BARRIERS</span></div>
+          <h2 class="slide-title">分隔容器 <span class="en">Containment</span></h2>
+        </div>
+        <p class="slide-sub">Use visual barriers to keep designs neat and organized（运用线条、描边、填充与阴影，清晰划分信息单元）。</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2-right">
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <p style="font-size:16px; color:var(--ink-secondary); font-weight:600;">点击开启或叠加 4 种容器手法，观察右侧列表的结构变化：</p>
+            <button class="gestalt-tab active" data-contain="fill" onclick="toggleContain('fill', this)">
+              <strong>■ Fill 填充色块</strong>
+              <small>通过底色明暗反差自然形成卡片边界，柔和现代</small>
+            </button>
+            <button class="gestalt-tab active" data-contain="shadow" onclick="toggleContain('shadow', this)">
+              <strong>☁ Shadow 阴影投影</strong>
+              <small>模拟物理空间 Z 轴高度，暗示元素可点击或浮于上层</small>
+            </button>
+            <button class="gestalt-tab" data-contain="border" onclick="toggleContain('border', this)">
+              <strong>▢ Border 边框描边</strong>
+              <small>清晰克制的 1px 轮廓线，常见于工具软件与数据面板</small>
+            </button>
+            <button class="gestalt-tab" data-contain="line" onclick="toggleContain('line', this)">
+              <strong>─ Line 分割线</strong>
+              <small>最轻量的分隔方式，适合高密度信息列表</small>
+            </button>
+          </div>
+
+          <div class="card white anim" style="--d:1; display:flex; flex-direction:column; justify-content:space-between;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <strong style="font-size:17.5px;">实时界面演示 · 课程待办列表</strong>
+              <span class="badge teal" id="contain-status">当前启用：Fill + Shadow</span>
+            </div>
+            <div class="contain-list use-fill use-shadow" id="contain-list">
+              <div class="contain-item">
+                <div><strong style="font-size:17px;">01. 完成低保真线框草图</strong><div style="font-size:14.5px; color:var(--ink-muted);">梳理用户从 A 到 B 的核心 5 步任务路径</div></div>
+                <span class="badge crimson">今日截止</span>
+              </div>
+              <div class="contain-item">
+                <div><strong style="font-size:17px;">02. 制定 60-30-10 色彩规范</strong><div style="font-size:14.5px; color:var(--ink-muted);">检查正文与按钮是否满足 WCAG AA 4.5:1 对比度</div></div>
+                <span class="badge teal">进行中</span>
+              </div>
+              <div class="contain-item">
+                <div><strong style="font-size:17px;">03. 建立 4/8/12 列响应网格</strong><div style="font-size:14.5px; color:var(--ink-muted);">统一所有图标与卡片容器的圆角及间距标准</div></div>
+                <span class="badge amber">待评审</span>
+              </div>
+            </div>
+            <p style="font-size:14.5px; color:var(--ink-muted); margin-top:12px;">💡 设计法则：能用留白（Space）和轻底色解决的分组，尽量不要同时堆砌粗边框 + 重阴影 + 多余分割线。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 20: LAB 3 BÉZIER CURVE ==================== -->
+    <section class="slide" data-chapter="05 · 排版、网格与留白" data-title="课堂挑战 03：贝塞尔曲线矢量绘图实验">
+      <div class="slide-head">
+        <div>
+          <div class="slide-kicker"><span class="k-tag amber">INTERACTIVE LAB 03</span><span>CUBIC BÉZIER PEN TOOL</span></div>
+          <h2 class="slide-title">贝塞尔曲线矢量实验室 <span class="en">The Bézier Game</span></h2>
+        </div>
+        <p class="slide-sub">呼应原课件第 52 页钢笔工具练习：拖动金色控制手柄（C1 / C2），让青色实线与白色虚线目标曲线完全贴合！</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2-wide">
+          <div class="bezier-stage anim" style="--d:1; display:flex; flex-direction:column;">
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 18px; border-bottom:1px solid rgba(255,255,255,0.1); color:#FFF;">
+              <div class="tab-group" style="background:rgba(255,255,255,0.1);">
+                <button class="tab-btn active" style="color:#0F2537;" onclick="loadBezierLevel(0, this)">曲线 1: 拱桥弧</button>
+                <button class="tab-btn" style="color:rgba(255,255,255,0.82);" onclick="loadBezierLevel(1, this)">曲线 2: S 形波浪</button>
+                <button class="tab-btn" style="color:rgba(255,255,255,0.82);" onclick="loadBezierLevel(2, this)">曲线 3: 图标弯钩</button>
+              </div>
+              <span id="bezier-acc" style="font-family:var(--font-mono); font-size:15.5px; color:#5EEAD4; font-weight:700;">贴合度：计算中</span>
+            </div>
+            <svg id="bezier-svg" viewBox="0 0 560 320" style="width:100%; flex:1; height:100%; min-height:370px; display:block;"></svg>
+          </div>
+
+          <div class="card white anim" style="--d:2; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <span class="badge teal">为什么 UX 设计师要懂贝塞尔曲线？</span>
+              <h3 style="font-size:22px; margin:10px 0 8px;">图标绘制与缓动动效的共同数学语言</h3>
+              <p class="card-text" style="font-size:15.5px;">
+                无论是 Figma 中用钢笔工具绘制精致的图标与 Logo，还是 CSS 中定义顺滑自然的界面动画曲线（<code>cubic-bezier(0.22, 1, 0.36, 1)</code>），底层都是三次贝塞尔曲线！
+              </p>
+              <div style="margin-top:14px; padding:12px; border-radius:10px; background:var(--bg-canvas); font-family:var(--font-mono); font-size:14px; color:var(--ink-primary);" id="bezier-code">
+                M 80 240 C 160 80, 400 80, 480 240
+              </div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:8px; margin-top:14px;">
+              <button class="btn btn-teal" onclick="resetBezierLevel()">重置控制柄位置</button>
+              <a class="btn btn-outline" href="https://bezier.method.ac/" target="_blank" rel="noopener">打开完整版 bezier.method.ac ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 21: SPACE & NEGATIVE SPACE ==================== -->
+    <section class="slide" data-chapter="05 · 排版、网格与留白" data-title="Space 间距与负空间（留白）">
+      <div class="slide-head">
+        <div>
+          <div class="slide-kicker"><span class="k-tag teal">06 / WHITE SPACE</span><span>NEGATIVE SPACE</span></div>
+          <h2 class="slide-title">间距与留白 <span class="en">Space & Negative Space</span></h2>
+        </div>
+        <p class="slide-sub">留白不是“浪费的空白”，而是用来聚焦焦点、建立分组、提升阅读舒适度的主动设计元素。</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card white anim" style="--d:1; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <strong style="font-size:17.5px;">互动实验：间距如何瞬间创造“分组感”</strong>
+                <span class="badge teal" id="space-group-badge">明显 2 组</span>
+              </div>
+              <div id="dot-space-box" style="flex:1; min-height:230px; background:var(--bg-canvas); border-radius:12px; display:flex; align-items:center; justify-content:center; gap:52px; transition:gap 0.2s;">
+                <div style="display:grid; grid-template-columns:repeat(2,40px); gap:12px;">
+                  <span style="width:40px;height:40px;border-radius:50%;background:#1E78E8;"></span><span style="width:40px;height:40px;border-radius:50%;background:#1E78E8;"></span>
+                  <span style="width:40px;height:40px;border-radius:50%;background:#1E78E8;"></span><span style="width:40px;height:40px;border-radius:50%;background:#1E78E8;"></span>
+                  <span style="width:40px;height:40px;border-radius:50%;background:#1E78E8;"></span><span style="width:40px;height:40px;border-radius:50%;background:#1E78E8;"></span>
+                </div>
+                <div style="display:grid; grid-template-columns:repeat(2,40px); gap:12px;">
+                  <span style="width:40px;height:40px;border-radius:50%;background:#1E78E8;"></span><span style="width:40px;height:40px;border-radius:50%;background:#1E78E8;"></span>
+                  <span style="width:40px;height:40px;border-radius:50%;background:#1E78E8;"></span><span style="width:40px;height:40px;border-radius:50%;background:#1E78E8;"></span>
+                  <span style="width:40px;height:40px;border-radius:50%;background:#1E78E8;"></span><span style="width:40px;height:40px;border-radius:50%;background:#1E78E8;"></span>
+                </div>
+              </div>
+              <div class="slider-row" style="margin-top:12px;">
+                <span>中间间距</span>
+                <input type="range" id="dot-gap-slider" min="10" max="96" value="56" />
+                <span class="mono-val" id="dot-gap-val">56px</span>
+              </div>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; font-size:14.5px;">
+              <div style="background:var(--bg-tint-crimson); padding:8px; border-radius:8px; color:var(--accent-crimson); font-weight:600;">① 聚焦视觉焦点</div>
+              <div style="background:var(--bg-tint-teal); padding:8px; border-radius:8px; color:var(--accent-teal); font-weight:600;">② 自然分组归类</div>
+              <div style="background:var(--bg-tint-amber); padding:8px; border-radius:8px; color:var(--accent-amber); font-weight:600;">③ 提升易读性</div>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div class="img-frame anim" style="--d:2; flex:1; min-height:265px; background:#0A0A0A;" onclick="Lightbox.open('assets/space_electricity.png', '留白对比：拥挤构图 vs 呼吸感负空间构图')">
+              <img src="assets/space_electricity.png" alt="Electricity has a limit 留白对比" />
+              <div class="img-caption"><span>经典案例：左（拥挤局促）vs 右（充足负空间）</span><span>放大 ⤢</span></div>
+            </div>
+            <div class="card anim" style="--d:3; display:flex; align-items:center; gap:14px; padding:12px 16px;">
+              <div class="img-frame" style="width:110px; height:130px; flex-shrink:0;" onclick="Lightbox.open('assets/space_phone.png', '移动端图标安全间距与防误触设计')">
+                <img src="assets/space_phone.png" alt="移动端图标间距" />
+              </div>
+              <div>
+                <strong style="font-size:16.5px;">移动端触控间距</strong>
+                <p class="card-text" style="font-size:15px; margin-top:4px;">足够的留白不仅美观，还能在手指触控时防止相邻图标误点，将常用 Dock 栏与普通应用自然区隔。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 22: EMPHASIS & VISUAL WEIGHT ==================== -->
+    <section class="slide" data-chapter="06 · 核心视觉设计原则" data-title="Emphasis 强调与视觉权重">
+      <div class="slide-head">
+        <div>
+          <div class="slide-kicker"><span class="k-tag crimson">07 / PRINCIPLES</span><span>VISUAL WEIGHT</span></div>
+          <h2 class="slide-title">强调与视觉权重 <span class="en">Emphasis</span></h2>
+        </div>
+        <p class="slide-sub">先问自己两个核心问题：① 我想把用户注意力引向哪里，为什么？② 用户使用界面时脑海中的目标是什么？</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2-right">
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div class="card white anim" style="--d:1">
+              <strong style="font-size:17.5px; display:block; margin-bottom:8px;">点击诊断「My Spicerack」中的视觉权重手段</strong>
+              <div style="display:flex; flex-direction:column; gap:8px;">
+                <button class="gestalt-tab active" onclick="highlightEmphasis(0, this)">
+                  <strong>① 高饱和色彩强调 · Color</strong>
+                  <small>亮黄色 OWNED 标签瞬间表明当前所在页面</small>
+                </button>
+                <button class="gestalt-tab" onclick="highlightEmphasis(1, this)">
+                  <strong>② 尺寸放大占比 · Scale</strong>
+                  <small>详情页姜黄（Turmeric）大图占据 45% 屏宽，视觉锚点极强</small>
+                </button>
+                <button class="gestalt-tab" onclick="highlightEmphasis(2, this)">
+                  <strong>③ 周边留白隔离 · Isolation</strong>
+                  <small>大面积纯白底衬托香料实物色彩，避免一切无关装饰干扰</small>
+                </button>
+              </div>
+            </div>
+            <div class="card anim" style="--d:2" id="emphasis-note-box">
+              <strong style="font-size:16px; color:var(--accent-crimson);">设计洞察</strong>
+              <p class="card-text" id="emphasis-note-text" style="font-size:15px; margin-top:4px;">
+                当所有元素都在大喊大叫时，等于没有一个元素被听见。在 My Spicerack 中，高饱和暖黄仅出现在选中态与核心香料图片上，让用户视线一秒聚焦。
+              </p>
+            </div>
+          </div>
+
+          <div class="img-frame anim" style="--d:2; height:100%; flex:1; min-height:420px; background:#FFF; position:relative;" onclick="Lightbox.open('assets/emphasis_spicerack.png', 'My Spicerack 视觉权重与强调案例')">
+            <img src="assets/emphasis_spicerack.png" alt="My Spicerack Emphasis 案例" />
+            <div id="emp-ring" style="position:absolute; left:6%; top:16%; width:24%; height:10%; border:3px solid var(--accent-crimson); border-radius:10px; box-shadow:0 0 0 6px rgba(184,29,78,0.18); pointer-events:none; transition:all 0.35s var(--ease-spring);"></div>
+            <div class="img-caption"><span>案例：My Spicerack 视觉权重解析</span><span>点击放大 ⤢</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 23: HIERARCHY VS EMPHASIS ==================== -->
+    <section class="slide" data-chapter="06 · 核心视觉设计原则" data-title="Hierarchy 层级 vs Emphasis 强调">
+      <div class="slide-head">
+        <div>
+          <div class="slide-kicker"><span class="k-tag crimson">07 / PRINCIPLES</span><span>INFORMATION HIERARCHY</span></div>
+          <h2 class="slide-title">层级与强调 <span class="en">Hierarchy vs Emphasis</span></h2>
+        </div>
+        <p class="slide-sub">重点看哪里（Where to focus?）· 下一步采取什么行动（What action to take?）</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2-wide">
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div class="grid-2 anim" style="--d:1; height:auto; gap:14px;">
+              <div class="card white" style="border-top:4px solid var(--accent-teal);">
+                <span class="badge teal">Hierarchy 层级</span>
+                <h4 style="font-size:19.5px; margin:8px 0 6px;">按重要程度组织一组元素</h4>
+                <p class="card-text" style="font-size:15px;">Hierarchy refers to a group of elements organized in order of importance. 建立从主到次的整体阅读秩序。</p>
+              </div>
+              <div class="card white" style="border-top:4px solid var(--accent-crimson);">
+                <span class="badge crimson">Emphasis 强调</span>
+                <h4 style="font-size:19.5px; margin:8px 0 6px;">让某一单个元素脱颖而出</h4>
+                <p class="card-text" style="font-size:15px;">Emphasis is about making one element stand out from surrounding elements. 制造单点视觉爆发力。</p>
+              </div>
+            </div>
+
+            <div class="card white anim" style="--d:2; flex:1;">
+              <strong style="font-size:17px; display:block; margin-bottom:10px;">逐步点亮右侧 App 的 4 级视觉层级（点击切换）：</strong>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                <button class="gestalt-tab active" onclick="highlightHierarchy(1, this)"><strong>Level 1 · 橙色进度焦点</strong><small>强色彩强调：明确当前在第 2 步</small></button>
+                <button class="gestalt-tab" onclick="highlightHierarchy(2, this)"><strong>Level 2 · 核心任务大标题</strong><small>大号黑字：Select the dog walker</small></button>
+                <button class="gestalt-tab" onclick="highlightHierarchy(3, this)"><strong>Level 3 · 姓名评分与距离</strong><small>加粗姓名 + 星级，辅助快速决策</small></button>
+                <button class="gestalt-tab" onclick="highlightHierarchy(4, this)"><strong>Level 4 · 灰色次要简介</strong><small>低对比浅灰小字，按需深入阅读</small></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="img-frame anim" style="--d:2; height:100%; flex:1; min-height:420px; background:#F8FAFC; position:relative;" onclick="Lightbox.open('assets/hierarchy_dogwalker.png', 'Select the dog walker 信息层级案例')">
+            <img src="assets/hierarchy_dogwalker.png" alt="Dog walker 层级案例" />
+            <div id="hier-box" style="position:absolute; left:34%; top:8%; width:32%; height:11%; border:3px solid var(--accent-crimson); border-radius:12px; background:rgba(184,29,78,0.12); pointer-events:none; transition:all 0.35s var(--ease-spring);"></div>
+            <div class="img-caption"><span id="hier-cap">Level 1：顶部橙色圆形当前步骤指示器</span><span>放大 ⤢</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 24: SCALE & PROPORTION + SPOT THE DIFF ==================== -->
+    <section class="slide" data-chapter="06 · 核心视觉设计原则" data-title="Scale & Proportion 比例与分布：界面找茬">
+      <div class="slide-head">
+        <div>
+          <div class="slide-kicker"><span class="k-tag crimson">07 / PRINCIPLES</span><span>SCALE & PROPORTION</span></div>
+          <h2 class="slide-title">比例与分布 <span class="en">Scale & Proportion</span></h2>
+        </div>
+        <p class="slide-sub">Scale（比例）指元素间大小关系；Proportion（分布）指各大小元素之间的和谐与平衡。</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3 anim" style="--d:0; margin-bottom:14px;">
+          <div class="card" style="padding:12px 16px;"><strong>① Create Emphasis 强调</strong><p class="card-text" style="font-size:14.5px;">放大关键元素自然获得更高视觉优先级。</p></div>
+          <div class="card" style="padding:12px 16px;"><strong>② Similarity & Contrast 相似与对比</strong><p class="card-text" style="font-size:14.5px;">同类信息保持统一尺寸，建立信任与秩序。</p></div>
+          <div class="card" style="padding:12px 16px;"><strong>③ Communicate Hierarchy 展示层级</strong><p class="card-text" style="font-size:14.5px;">大小落差清晰表达信息从属结构。</p></div>
+        </div>
+
+        <div class="card white anim" style="--d:1; flex:1; display:flex; flex-direction:column;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <strong style="font-size:17.5px;">🔎 课堂大家来找茬：仔细对比左右两张 Dog Walker 界面，哪里打破了比例和谐？</strong>
+            <button class="btn btn-primary" id="btn-reveal-scale" onclick="toggleScaleReveal()">揭晓比例诊断</button>
+          </div>
+          <div class="grid-2" style="gap:20px; align-items:center;">
+            <div style="position:relative; height:100%; min-height:340px; text-align:center; background:var(--bg-canvas); border-radius:12px; padding:14px;">
+              <img src="assets/hierarchy_dogwalker.png" alt="和谐比例版本" style="height:100%; max-width:100%; object-fit:contain; cursor:zoom-in;" onclick="Lightbox.open('assets/hierarchy_dogwalker.png', '比例统一和谐版本')" />
+              <span class="badge teal" style="position:absolute; top:10px; left:10px;">界面 A · 统一和谐</span>
+            </div>
+            <div style="position:relative; height:100%; min-height:340px; text-align:center; background:var(--bg-canvas); border-radius:12px; padding:14px;">
+              <img src="assets/scale_broken_dogwalker.png" alt="失衡比例版本" style="height:100%; max-width:100%; object-fit:contain; cursor:zoom-in;" onclick="Lightbox.open('assets/scale_broken_dogwalker.png', '头像尺寸比例失衡版本')" />
+              <span class="badge crimson" style="position:absolute; top:10px; left:10px;">界面 B · 观察左侧头像！</span>
+              <div id="scale-callout" style="display:none; position:absolute; bottom:10px; left:10px; right:10px; background:rgba(184,29,78,0.92); color:#FFF; padding:8px 12px; border-radius:8px; font-size:14.5px; text-align:left;">
+                ✓ <strong>诊断结果</strong>：界面 B 中 4 位遛狗师的圆形头像大小完全失衡（Sarah 过小、Michael 过大），导致用户误以为 Michael 被特别推荐，破坏了同等列表项的公平性与秩序感！
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 25: LAB 4 PIXACTLY ==================== -->
+    <section class="slide" data-chapter="06 · 核心视觉设计原则" data-title="课堂挑战 04：Pixactly 像素尺度直觉训练">
+      <div class="slide-head">
+        <div>
+          <div class="slide-kicker"><span class="k-tag amber">INTERACTIVE LAB 04</span><span>PIXEL SCALE CALIBRATION</span></div>
+          <h2 class="slide-title">像素尺度直觉挑战 <span class="en">Pixactly Trainer</span></h2>
+        </div>
+        <p class="slide-sub">呼应原课件第 58 页像素尺寸训练：在下方画布按住鼠标拖出一个指定像素尺寸的矩形，松手揭晓你的“设计之眼”误差！</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2-wide">
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;" class="anim" style="--d:0">
+              <div style="font-size:17.5px; font-weight:700;">
+                当前目标尺寸：<span id="pix-target-label" style="font-family:var(--font-mono); color:var(--accent-crimson); font-size:23px; background:var(--bg-tint-crimson); padding:3px 10px; border-radius:8px;">240 × 140 px</span>
+              </div>
+              <button class="btn btn-teal" onclick="nextPixTarget()">换一个目标尺寸 ↻</button>
+            </div>
+
+            <div class="pix-canvas-wrap anim" style="--d:1" id="pix-canvas">
+              <div style="position:absolute; top:12px; left:14px; font-size:14.5px; color:rgba(255,255,255,0.65); pointer-events:none;">在网格区域内按住鼠标拖拽绘制（松手显示结果）</div>
+              <div class="pix-drawn-box" id="pix-drawn"></div>
+              <div class="pix-target-box" id="pix-target-box"></div>
+            </div>
+          </div>
+
+          <div class="card white anim" style="--d:2; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <span class="badge amber">实时测眼力报告</span>
+              <div id="pix-result-score" style="font-family:var(--font-mono); font-size:44px; font-weight:900; color:var(--ink-primary); margin:12px 0 4px;">-- %</div>
+              <p class="card-text" id="pix-result-detail" style="font-size:15.5px;">
+                还没有绘制哦！试试凭直觉在左侧拖拽出与目标一致的宽高，训练对 UI 按钮、卡片与弹窗像素尺寸的精准手感。
+              </p>
+              <div style="margin-top:16px; padding:12px; border-radius:10px; background:var(--bg-canvas); font-size:14.5px; color:var(--ink-secondary); line-height:1.7;">
+                <strong>常见 UI 像素参照标尺：</strong><br />
+                • 移动端最小点击热区：<code>44 × 44 px</code><br />
+                • 常见主按钮高度：<code>44 – 52 px</code><br />
+                • 标准 8pt 栅格步进：<code>8 / 16 / 24 / 32 px</code>
+              </div>
+            </div>
+            <a class="btn btn-outline" href="https://pixact.ly/" target="_blank" rel="noopener" style="margin-top:14px;">打开原版 pixact.ly 完整版 ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 26: UNITY & VARIETY ==================== -->
+    <section class="slide" data-chapter="06 · 核心视觉设计原则" data-title="Unity & Variety：统一与变化的黄金平衡">
+      <div class="slide-head">
+        <div>
+          <div class="slide-kicker"><span class="k-tag crimson">07 / PRINCIPLES</span><span>UNITY & VARIETY</span></div>
+          <h2 class="slide-title">统一与变化 <span class="en">Unity & Variety</span></h2>
+        </div>
+        <p class="slide-sub">Unity（统一）确保界面协调如一；Variety（变化）打破机械单调、注入活力与焦点。</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div class="card white anim" style="--d:1">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <strong style="font-size:17.5px;">拖动感受「统一 ↔ 变化」平衡尺</strong>
+                <span class="badge teal" id="uv-badge">黄金平衡 · 有秩序又有节奏</span>
+              </div>
+              <input type="range" id="uv-slider" min="0" max="100" value="50" />
+              <div style="display:flex; justify-content:space-between; font-size:14px; color:var(--ink-muted); margin-top:4px;">
+                <span>0 · 过度统一（枯燥单调）</span>
+                <span>50 · 黄金平衡</span>
+                <span>100 · 过度变化（杂乱失控）</span>
+              </div>
+              <div id="uv-preview-grid" style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:14px;"></div>
+            </div>
+
+            <div class="card anim" style="--d:2">
+              <strong style="font-size:16.5px; display:block; margin-bottom:8px;">设计师交稿前 3 个自检问题：</strong>
+              <ul style="font-size:15px; color:var(--ink-secondary); padding-left:18px; line-height:1.8;">
+                <li>Did I use colors in a consistent and purposeful way?（配色是否一致且有目的？）</li>
+                <li>Did the typefaces I used work well together?（字体搭配是否和谐？）</li>
+                <li>Is there enough variety to keep my design interesting?（是否有足够的变化打破沉闷？）</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="img-frame anim" style="--d:2; height:100%; flex:1; min-height:420px; background:#FFF;" onclick="Lightbox.open('assets/unity_variety_app.png', '在统一列表中引入 1 张强变化警示卡片打破单调')">
+            <img src="assets/unity_variety_app.png" alt="Unity & Variety 移动界面案例" />
+            <div class="img-caption"><span>原课件案例：统一列表 + 顶部醒目变化卡片</span><span>放大 ⤢</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 27: GESTALT PRINCIPLES ==================== -->
+    <section class="slide" data-chapter="06 · 核心视觉设计原则" data-title="Gestalt Principles 格式塔心理学 6 大法则">
+      <div class="slide-head">
+        <div>
+          <div class="slide-kicker"><span class="k-tag crimson">07 / PSYCHOLOGY</span><span>GESTALT PRINCIPLES</span></div>
+          <h2 class="slide-title">格式塔心理学原则 <span class="en">Gestalt Principles</span></h2>
+        </div>
+        <p class="slide-sub">描述人类在感知物体时，大脑如何自动将相似元素分组、识别模式并简化复杂图像——心理学是设计策略的底层武器。</p>
+      </div>
+      <div class="slide-body">
+        <div class="gestalt-tabs anim" style="--d:0; margin-bottom:16px;" id="gestalt-tabs">
+          <button class="gestalt-tab active" onclick="selectGestalt(0, this)"><strong>01 · 接近性 Proximity</strong><small>距离越近，越被视为一组</small></button>
+          <button class="gestalt-tab" onclick="selectGestalt(1, this)"><strong>02 · 相似性 Similarity</strong><small>色彩形状相似即同类</small></button>
+          <button class="gestalt-tab" onclick="selectGestalt(2, this)"><strong>03 · 闭合性 Closure</strong><small>大脑自动补全残缺轮廓</small></button>
+          <button class="gestalt-tab" onclick="selectGestalt(3, this)"><strong>04 · 连续性 Continuity</strong><small>视线沿平滑轨迹自然延伸</small></button>
+          <button class="gestalt-tab" onclick="selectGestalt(4, this)"><strong>05 · 主体背景 Figure-Ground</strong><small>区分前景焦点与底层背景</small></button>
+          <button class="gestalt-tab" onclick="selectGestalt(5, this)"><strong>06 · 共同区域 Common Region</strong><small>同一容器内即归属同一模块</small></button>
+        </div>
+
+        <div class="grid-2-wide anim" style="--d:1; flex:1;">
+          <div class="card white" style="display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative;">
+            <svg id="gestalt-svg" viewBox="0 0 420 220" style="width:100%; max-width:420px; flex:1; min-height:320px; display:flex; flex-direction:column;"></svg>
+            <button class="btn btn-outline" id="btn-gestalt-toggle" style="margin-top:8px; font-size:14.5px;" onclick="toggleGestaltEffect()">切换演示：观察「应用原则前 / 后」变化</button>
+          </div>
+          <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <span class="badge crimson" id="gestalt-badge">PRINCIPLE 01 / PROXIMITY</span>
+              <h3 id="gestalt-title" style="font-size:24px; margin:10px 0 8px;">接近性原则（Proximity）</h3>
+              <p class="card-text" id="gestalt-desc">
+                彼此空间位置更接近的元素，会被大脑自动归类为相互关联的整体，即使它们颜色和形状不尽相同。
+              </p>
+            </div>
+            <div style="margin-top:14px; padding:14px; border-radius:12px; background:#FFF; border:1px solid var(--border-subtle);">
+              <strong style="font-size:15.5px; color:var(--accent-teal); display:block; margin-bottom:4px;">UX 实战应用</strong>
+              <p class="card-text" id="gestalt-ux" style="font-size:15px;">
+                表单标签与输入框必须紧密贴近（如间距 6px），而不同表单项之间拉开更大间距（如 20px），无需一条分割线就能让用户瞬间看懂对应关系。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 28: SUMMARY & INTERACTIVE QUIZ ==================== -->
+    <section class="slide" data-chapter="07 · 课堂复盘与测验" data-title="UX 视觉基础复盘与 5 题随堂诊断">
+      <div class="slide-head">
+        <div>
+          <div class="slide-kicker"><span class="k-tag teal">WRAP-UP & QUIZ</span><span>CHECK YOUR UX EYE</span></div>
+          <h2 class="slide-title">课程复盘与随堂测验 <span class="en">UX Knowledge Check</span></h2>
+        </div>
+        <p class="slide-sub">用 5 道来自本课真实案例的快速诊断题，检验你对保真度、字体、色彩、网格与格式塔原则的掌握！</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2-wide">
+          <div class="card white anim" style="--d:1; display:flex; flex-direction:column; justify-content:space-between;" id="quiz-panel">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <span class="badge crimson" id="quiz-progress">第 1 / 5 题</span>
+                <span style="font-family:var(--font-mono); font-size:15px; color:var(--accent-teal); font-weight:700;" id="quiz-score-tag">当前得分：0</span>
+              </div>
+              <h3 id="quiz-question" style="font-size:20.5px; line-height:1.45; margin-bottom:14px;">题目加载中...</h3>
+              <div id="quiz-options"></div>
+              <div id="quiz-feedback" style="display:none; margin-top:10px; padding:10px 14px; border-radius:10px; font-size:15px; line-height:1.55;"></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; padding-top:12px; border-top:1px solid var(--border-subtle);">
+              <button class="btn btn-outline" onclick="Quiz.reset()">重新挑战</button>
+              <button class="btn btn-primary" id="quiz-next-btn" onclick="Quiz.next()" style="display:none;">下一题 →</button>
+            </div>
+          </div>
+
+          <div class="card anim" style="--d:2; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <h4 style="font-size:18.5px; margin-bottom:12px;">主题五 · UX Basic 核心速记卡片</h4>
+              <div style="display:flex; flex-direction:column; gap:8px; font-size:15px; color:var(--ink-secondary);">
+                <div style="background:#FFF; padding:9px 12px; border-radius:9px; border-left:3px solid var(--accent-crimson);"><strong>保真度与模型</strong>：先用 Lo-fi 验证 A→B 路径，再用 Hi-fi Mockup 定稿视觉。</div>
+                <div style="background:#FFF; padding:9px 12px; border-radius:9px; border-left:3px solid var(--accent-teal);"><strong>字体排版</strong>：Typeface 是字族，Font 是字型；层级、易读、品牌缺一不可。</div>
+                <div style="background:#FFF; padding:9px 12px; border-radius:9px; border-left:3px solid var(--accent-amber);"><strong>色彩体系</strong>：善用 HSL/色彩时钟/60-30-10，严守 WCAG 无障碍对比度。</div>
+                <div style="background:#FFF; padding:9px 12px; border-radius:9px; border-left:3px solid #2563EB;"><strong>图标与图片</strong>：图标要全球通用且风格统一；配图用视觉情绪建立差异化。</div>
+                <div style="background:#FFF; padding:9px 12px; border-radius:9px; border-left:3px solid #059669;"><strong>网格与原则</strong>：网格+容器+留白打底，以强调、层级、比例与格式塔引导视线。</div>
+              </div>
+            </div>
+            <div style="margin-top:12px; font-size:14.5px; color:var(--ink-muted); text-align:right;">
+              CTLXD · 2026 秋季课程互动课件 · 感谢参与！
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ====================================================================
+       Bottom Navigation Dock
+       ==================================================================== -->
+  <footer class="bottom-dock">
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <div class="nav-controls">
+      <button class="nav-btn" id="btn-prev" title="上一页 (←)">←</button>
+      <span class="slide-counter" id="slide-counter">01 / 28</span>
+      <button class="nav-btn" id="btn-next" title="下一页 (→ / Space)">→</button>
+    </div>
+    <div class="shortcut-hint">
+      <span><span class="kbd">←</span> <span class="kbd">→</span> 翻页</span>
+      <span><span class="kbd">G</span> 目录</span>
+      <span><span class="kbd">N</span> 笔记</span>
+      <span><span class="kbd">F</span> 全屏</span>
+    </div>
+  </footer>
+
+  <!-- ====================================================================
+       Modals & Drawers
+       ==================================================================== -->
+  <div class="overlay-modal" id="overview-modal" onclick="if(event.target===this) Deck.toggleOverview(false)">
+    <div class="overview-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <h3 style="font-size:23px;">课程目录与全页索引（28 页）</h3>
+          <p style="font-size:15.5px; color:var(--ink-secondary);">点击任意卡片快速跳转至对应页面或交互实验室</p>
+        </div>
+        <button class="btn btn-outline" onclick="Deck.toggleOverview(false)">关闭 (ESC)</button>
+      </div>
+      <div class="overview-grid" id="overview-grid"></div>
+    </div>
+  </div>
+
+  <aside class="notes-drawer" id="notes-drawer">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; padding-bottom:8px; border-bottom:1px solid rgba(255,255,255,0.14);">
+      <strong style="font-size:16.5px; color:#FCD34D;">📋 讲师备课笔记 & 课堂提示</strong>
+      <button onclick="Deck.toggleNotes(false)" style="background:none; border:none; color:#CBD5E1; cursor:pointer; font-size:18.5px;">✕</button>
+    </div>
+    <div id="notes-content" style="font-size:16px; line-height:1.7; color:#E2E8F0;"></div>
+  </aside>
+
+  <div class="overlay-modal" id="lightbox-modal" onclick="Lightbox.close()">
+    <div style="text-align:center;" onclick="event.stopPropagation()">
+      <img id="lightbox-img" class="lightbox-img" src="" alt="放大预览" />
+      <div id="lightbox-caption" style="color:#FFF; font-size:16.5px; margin-top:12px; font-weight:600;"></div>
+      <button class="btn btn-outline" style="margin-top:12px;" onclick="Lightbox.close()">关闭放大图 (ESC)</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
